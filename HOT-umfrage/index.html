@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stimmungsbild Honorarkräfte</title>
+<style>
+  @font-face{font-family:"Roboto Slab";font-weight:500;font-display:swap;src:url(fonts/roboto-slab-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"Roboto Slab";font-weight:700;font-display:swap;src:url(fonts/roboto-slab-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"Nunito Sans";font-weight:400;font-display:swap;src:url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Nunito Sans";font-weight:600;font-display:swap;src:url(fonts/nunito-sans-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:"Nunito Sans";font-weight:700;font-display:swap;src:url(fonts/nunito-sans-latin-700-normal.woff2) format("woff2")}
+  :root{--rot:#af1e2d;--rot-dunkel:#8c1824;--gelb:#f1aa00;--petrol:#3c8282;--text:#212529;--grau:#6c757d;--flaeche:#f8f9fa;--linie:#e9ecef;--weiss:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--flaeche);color:var(--text);font:400 17px/1.55 "Nunito Sans",system-ui,sans-serif}
+  .wrap{max-width:640px;margin:0 auto;padding:32px 16px 48px}
+  header{text-align:center;margin-bottom:28px}
+  header svg{width:72px;height:72px}
+  .akzent{width:56px;height:4px;background:var(--gelb);margin:14px auto 0;border-radius:2px}
+  h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;font-weight:700;line-height:1.25;margin:0}
+  h1{font-size:clamp(22px,5vw,28px);margin-top:14px}
+  .card{background:var(--weiss);border-radius:8px;padding:24px 20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  h2{font-size:19px;margin-bottom:16px}
+  .skala{display:flex;justify-content:space-between;gap:8px}
+  .skala input{position:absolute;opacity:0;pointer-events:none}
+  .skala label{flex:1;max-width:72px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px solid var(--rot);border-radius:50%;font:700 20px "Roboto Slab",serif;color:var(--rot);cursor:pointer;transition:background .15s,color .15s,transform .15s}
+  .skala label:hover{transform:scale(1.05)}
+  .skala input:checked + label{background:var(--rot);color:#fff}
+  .skala input:focus-visible + label{outline:3px solid var(--gelb);outline-offset:2px}
+  .pole{display:flex;justify-content:space-between;font-size:13px;color:var(--grau);margin-top:8px}
+  textarea,input[type=password]{width:100%;border:1px solid #ced4da;border-radius:6px;padding:10px 12px;font:inherit}
+  textarea{min-height:110px;resize:vertical}
+  textarea:focus,input[type=password]:focus{outline:none;border-color:var(--petrol);box-shadow:0 0 0 3px rgba(60,130,130,.2)}
+  .q-label{font-family:"Roboto Slab",serif;font-weight:500;font-size:17px;display:block;margin-bottom:10px}
+  .q-num{color:var(--rot);font-weight:700;margin-right:4px}
+  button{background:var(--rot);color:#fff;border:0;border-radius:6px;padding:14px 28px;font:700 17px "Nunito Sans",sans-serif;cursor:pointer;width:100%}
+  button:hover{background:var(--rot-dunkel)}
+  button:disabled{background:#c9a4a8;cursor:not-allowed}
+  .fehler{color:var(--rot);font-weight:600;text-align:center;margin:10px 0 0;min-height:1em}
+  .danke{text-align:center;color:var(--petrol);font-weight:700;margin-bottom:20px}
+  .pw-row{display:flex;gap:8px;margin-top:4px}
+  .pw-row button{width:auto;white-space:nowrap;padding:10px 18px;font-size:16px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+  .kpi{background:var(--flaeche);border-radius:6px;padding:14px;text-align:center}
+  .kpi b{display:block;font:700 32px "Roboto Slab",serif;color:var(--rot)}
+  .kpi span{font-size:13px;color:var(--grau)}
+  .bars{display:grid;gap:8px}
+  .bar{display:grid;grid-template-columns:28px 1fr 32px;align-items:center;gap:10px;font-size:14px}
+  .bar .n{font:700 15px "Roboto Slab",serif;text-align:center}
+  .bar .track{background:var(--linie);border-radius:4px;height:22px;overflow:hidden}
+  .bar .fill{height:100%;background:var(--petrol);border-radius:4px;transition:width .6s ease}
+  .bar.du .fill{background:var(--rot)}
+  .bar .c{text-align:right;color:var(--grau)}
+  .legende{font-size:12px;color:var(--grau);margin-top:10px}
+  .legende i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--rot);margin-right:4px;vertical-align:-1px}
+  ul.antworten{list-style:none;margin:0;padding:0}
+  ul.antworten li{border-left:3px solid var(--gelb);background:var(--flaeche);padding:10px 12px;margin-bottom:8px;border-radius:0 4px 4px 0;font-size:15px;white-space:pre-wrap}
+  .leer{color:var(--grau);font-style:italic;font-size:15px}
+  .hidden{display:none}
+  footer{text-align:center;font-size:13px;color:var(--grau);padding:8px 16px 32px}
+  footer a{color:var(--grau)}
+  .link{background:none;color:var(--rot);border:0;padding:6px;font-size:15px;font-weight:600;text-decoration:underline;width:auto}
+  .link:hover{background:none;color:var(--rot-dunkel)}
+  .center{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg aria-label="Irgendwie Anders" role="img" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="logo_irgendwie-anders" x="0px" y="0px" width="80px" height="80px" viewBox="0 0 80 80" enable-background="new 0 0 80 80" xml:space="preserve">
+<g fill="#AF1E2D">
+<path d="M16.73,22.507c0.689-3.914,2.307-7.431,4.583-10.366c0.037,0.528,0.118,0.969,0.243,1.323  c0.202,0.509,0.469,0.852,0.8,1.029c0.382,0.001,0.763,0.026,1.145,0.076c0.406,0.026,0.825,0.064,1.259,0.114  c0.151,0.025,0.418-0.038,0.8-0.19c0.406-0.178,0.902-0.469,1.487-0.877c0.559-0.33,1.03-0.698,1.411-1.105  c0.407-0.432,0.725-0.928,0.954-1.487c0.102-0.254,0.241-0.674,0.418-1.259c0.204-0.583,0.432-1.335,0.687-2.25l0.382-1.791  c0-0.331-0.071-0.607-0.215-0.831c4.085-1.758,8.713-2.384,13.421-1.553C56.955,5.606,65.536,17.861,63.27,30.712l-0.056,0.31  l-0.112-0.241c-0.165,0.165-0.341,0.307-0.529,0.423c-0.164,0.118-0.294,0.2-0.387,0.247l-0.493,0.564l-0.458,0.599  c-0.213,0.188-0.424,0.342-0.636,0.458c-0.188,0.119-0.387,0.177-0.598,0.177c-0.705,0-1.281-0.293-1.728-0.881  c-0.422-0.609-0.624-1.292-0.599-2.043c0-1.082,0.023-2.208,0.07-3.383c-0.047-0.775-0.2-1.35-0.458-1.727  c-0.259-0.398-0.634-0.599-1.127-0.599c-0.8,0-1.669,0.317-2.607,0.952c-0.941,0.611-1.95,1.562-3.031,2.854  c-0.213,0.142-0.399,0.259-0.563,0.352l-0.493,0.282c-0.214,0.143-0.577,0.447-1.093,0.917l-1.938,1.762  c-0.682,0.658-1.304,1.187-1.867,1.585c-0.565,0.4-1.104,0.682-1.621,0.846l-0.246-0.317c0.681-0.962,1.233-1.738,1.656-2.326  c0.422-0.587,0.716-0.962,0.881-1.128c1.314-1.151,2.36-2.137,3.136-2.959c0.799-0.821,1.314-1.491,1.551-2.009  c0.539-0.398,0.975-0.751,1.304-1.057c0.328-0.305,0.552-0.517,0.669-0.635c0.165-0.234,0.364-0.504,0.6-0.81  c0.728-0.54,1.361-1.081,1.902-1.622c0.54-0.563,0.998-1.092,1.374-1.585c0.681-0.516,1.315-0.987,1.903-1.409  c0.376-0.258,0.646-0.575,0.811-0.952c0.188-0.376,0.282-0.811,0.282-1.304c-0.001-0.469-0.154-0.833-0.458-1.092  c-0.283-0.258-0.729-0.388-1.34-0.388c-1.104,0.002-2.466,0.505-4.088,1.515c-1.598,1.011-3.465,2.527-5.603,4.546  c-0.47,0.447-0.905,0.811-1.304,1.093c-0.399,0.259-0.729,0.458-0.986,0.599c-0.541,0.47-0.987,0.88-1.339,1.233  c-0.354,0.354-0.624,0.646-0.811,0.881c-0.352,0.166-0.67,0.353-0.952,0.564c-0.259,0.212-0.47,0.47-0.634,0.775  c-0.212,0.376-0.399,0.669-0.563,0.881c-0.165,0.188-0.307,0.341-0.423,0.458l-3.207,2.114l-0.598,1.022  c-0.18,0.248-0.318,0.416-0.412,0.512l-1.164,0.952c-0.376,0.306-0.74,0.611-1.092,0.917c-0.47,0.376-0.928,0.646-1.374,0.81  c-0.448,0.141-0.881,0.211-1.304,0.211c-0.354,0-0.646-0.045-0.88-0.141c-0.236-0.117-0.413-0.293-0.529-0.529  c-0.119-0.141-0.294-0.68-0.528-1.621c-0.236-0.963-0.436-1.68-0.599-2.149c-0.095-0.751-0.211-1.492-0.353-2.22  c-0.142-0.751-0.294-1.491-0.458-2.221c-0.188-0.821-0.563-1.433-1.127-1.832c-0.564-0.422-1.257-0.634-2.079-0.634  c-0.305,0.001-0.61,0.082-0.917,0.247c-0.306,0.165-0.575,0.435-0.81,0.81c-0.611,0.871-1.716,2.009-3.313,3.418  c-1.31,1.138-2.295,2.101-2.958,2.89C16.261,27.347,16.302,24.937,16.73,22.507 M61.227,37.002  c-4.509,9.222-14.716,14.749-25.33,12.877c-8.952-1.579-15.833-8.005-18.418-16.103c0.825-0.895,1.529-1.57,2.115-2.025  c0.634-0.517,1.138-0.774,1.515-0.774c0.141,0,0.318,0.14,0.529,0.423c0.211,0.258,0.458,0.658,0.739,1.198  c0.235,0.353,0.447,0.658,0.635,0.916c0.188,0.259,0.328,0.482,0.422,0.669c0.776,2.255,1.48,3.629,2.114,4.123  c0.636,0.493,2.02,0.74,4.159,0.74c0.354,0,0.869-0.164,1.551-0.494c0.681-0.353,1.503-0.881,2.466-1.585  c0.87-0.635,1.609-1.186,2.22-1.657c0.609-0.473,1.097-0.891,1.468-1.256c-0.003,0.184-0.026,0.42-0.07,0.709  c-0.54,0.541-0.939,1.105-1.198,1.692c-0.283,0.564-0.423,1.163-0.423,1.797c0.001,1.152,0.271,2.007,0.81,2.572  c0.542,0.54,1.375,0.812,2.503,0.812c0.163-0.002,0.423-0.083,0.775-0.246c0.352-0.143,0.775-0.342,1.269-0.601  c0.774-0.423,1.467-0.834,2.078-1.233c0.634-0.398,1.188-0.798,1.657-1.198c0.233-0.234,0.634-0.622,1.197-1.163  c0.565-0.54,1.257-1.233,2.079-2.079c0.61-0.493,1.14-0.916,1.586-1.269c0.469-0.352,0.856-0.645,1.163-0.88  c0.187-0.211,0.352-0.376,0.493-0.493l0.388-0.389c0.187,0.236,0.305,0.471,0.353,0.705c0.07,0.212,0.105,0.423,0.105,0.635  c0.142,1.763,0.622,3.078,1.444,3.946c0.822,0.871,1.997,1.304,3.525,1.304c0.656,0,1.313-0.129,1.972-0.387  c0.658-0.283,1.34-0.694,2.045-1.234L61.227,37.002z"/>
+<path d="M6.417,63.75v-1.093c-0.379-0.087-0.832-0.16-1.268-0.189v-5.014c0.437-0.029,0.889-0.103,1.268-0.189  v-1.094H2v1.094c0.379,0.087,0.832,0.16,1.268,0.189v5.014C2.832,62.497,2.379,62.57,2,62.657v1.093H6.417z"/>
+<path d="M12.639,58.459c0,0.627-0.482,1.064-1.268,1.064c-0.264,0-0.525,0-0.7-0.029v-1.967  c0.175-0.016,0.437-0.029,0.714-0.029C12.187,57.498,12.639,57.848,12.639,58.459 M15.204,63.75v-1.093  c-0.277-0.087-0.568-0.146-0.875-0.176l-0.918-1.428c-0.131-0.219-0.291-0.452-0.466-0.642c0.976-0.246,1.748-0.961,1.748-2.099  c0-1.472-1.223-2.187-2.942-2.187c-1.137,0-2.391,0.044-3.003,0.044H7.522v1.094c0.379,0.087,0.831,0.16,1.268,0.189v5.014  c-0.437,0.029-0.889,0.103-1.268,0.189v1.093h3.95v-1.093c-0.248-0.072-0.554-0.132-0.802-0.16v-1.705h0.35l1.734,2.958H15.204z"/>
+<path d="M23.975,60.792V59.67h-3.717v1.122c0.32,0.072,0.714,0.131,1.02,0.16v1.238  c-0.277,0.059-0.597,0.102-0.918,0.102c-1.238,0-2.171-0.802-2.171-2.302c0-1.501,0.933-2.419,2.274-2.419  c0.32,0,0.684,0.058,0.96,0.102c0.03,0.335,0.073,0.656,0.146,1.035h1.355v-2.435c-0.86-0.176-1.72-0.233-2.521-0.233  c-2.681,0-4.212,1.808-4.212,4.067c0,2.506,1.764,3.803,4.008,3.803c1.065,0,2.042-0.188,2.96-0.539v-2.434  C23.435,60.908,23.712,60.851,23.975,60.792"/>
+<path d="M31.142,63.75v-2.172h-1.429c-0.072,0.293-0.116,0.613-0.159,0.903h-1.69v-1.996h1.122  c0.015,0.248,0.058,0.452,0.13,0.627h1.224v-2.435h-1.224c-0.058,0.147-0.102,0.365-0.13,0.628h-1.122V57.41h1.674  c0.03,0.277,0.088,0.569,0.161,0.875h1.399v-2.114h-6.383v1.094c0.379,0.087,0.832,0.16,1.268,0.189v5.014  c-0.436,0.029-0.888,0.103-1.268,0.189v1.093H31.142z"/>
+<path d="M42.26,57.278v-1.107h-3.819v1.107c0.277,0.073,0.67,0.146,1.036,0.176l0.014,2.069  c0,0.788,0,1.414,0.043,1.865H39.52c-0.262-0.494-0.568-0.99-0.845-1.442l-2.347-3.775h-3.819v1.094  c0.379,0.087,0.832,0.16,1.269,0.189v5.014c-0.438,0.03-0.89,0.102-1.269,0.188v1.094h4.11v-1.107  c-0.276-0.073-0.67-0.145-1.035-0.175v-2.608c0-0.583-0.028-0.963-0.043-1.37h0.015c0.218,0.466,0.509,0.976,0.772,1.384l2.42,3.877  h2.551v-6.296C41.633,57.425,41.998,57.352,42.26,57.278"/>
+<path d="M49.647,59.917c0,1.53-0.963,2.303-2.333,2.303c-0.32,0-0.671-0.015-0.831-0.044v-4.475  c0.263-0.029,0.612-0.044,0.89-0.044C48.889,57.657,49.647,58.43,49.647,59.917 M51.657,59.83c0-2.653-1.632-3.702-4.095-3.702  c-0.947,0-2.288,0.044-2.959,0.044h-1.268v1.093c0.38,0.087,0.83,0.16,1.268,0.189v5.014c-0.438,0.029-0.888,0.102-1.268,0.189  v1.094h1.268c0.699,0,1.516,0.043,2.536,0.043C49.69,63.794,51.657,62.584,51.657,59.83"/>
+<path d="M65.484,57.265v-1.093h-3.585v1.093c0.262,0.073,0.567,0.116,0.903,0.146l-0.729,2.536  c-0.175,0.583-0.35,1.21-0.48,1.749h-0.016c-0.116-0.583-0.291-1.283-0.407-1.676l-1.21-3.848h-2.069l-1.195,3.95  c-0.132,0.423-0.276,0.976-0.38,1.558h-0.028c-0.131-0.582-0.277-1.209-0.423-1.705l-0.758-2.564  c0.321-0.029,0.655-0.072,0.903-0.146v-1.093h-3.746v1.093c0.234,0.073,0.526,0.132,0.774,0.16l1.908,6.325h2.317l1.123-3.688  c0.145-0.495,0.306-1.136,0.422-1.646h0.029c0.116,0.511,0.291,1.209,0.422,1.661l1.123,3.673h2.463l1.881-6.325  C64.975,57.396,65.267,57.338,65.484,57.265"/>
+<path d="M70.466,63.75v-1.093c-0.38-0.087-0.831-0.16-1.268-0.189v-5.014c0.437-0.029,0.888-0.103,1.268-0.189  v-1.094H66.05v1.094c0.38,0.087,0.831,0.16,1.269,0.189v5.014c-0.438,0.029-0.889,0.103-1.269,0.189v1.093H70.466z"/>
+<path d="M78,63.75v-2.172h-1.429c-0.073,0.293-0.116,0.613-0.16,0.903H74.72v-1.996h1.123  c0.015,0.248,0.059,0.452,0.13,0.627h1.225v-2.435h-1.225c-0.058,0.147-0.102,0.365-0.13,0.628H74.72V57.41h1.676  c0.029,0.277,0.088,0.569,0.161,0.875h1.399v-2.114h-6.384v1.094c0.379,0.087,0.83,0.16,1.268,0.189v5.014  c-0.438,0.029-0.889,0.103-1.268,0.189v1.093H78z"/>
+<path d="M22.715,72.89h-2.389l0.768-2.093c0.174-0.47,0.313-0.994,0.418-1.36h0.017  c0.105,0.384,0.245,0.907,0.402,1.343L22.715,72.89z M26.884,76.814v-1.308c-0.28-0.087-0.628-0.158-0.924-0.192l-2.773-7.57h-3.104  l-2.808,7.57c-0.28,0.034-0.628,0.105-0.908,0.192v1.308h4.326v-1.308c-0.349-0.087-0.784-0.14-1.186-0.175l0.332-0.941h3.366  l0.314,0.941c-0.384,0.035-0.837,0.088-1.187,0.175v1.308H26.884z"/>
+<path d="M39.25,69.071v-1.326h-4.569v1.326c0.332,0.087,0.803,0.174,1.238,0.209l0.018,2.477  c0,0.942,0,1.692,0.052,2.232h-0.018c-0.313-0.593-0.68-1.186-1.012-1.727l-2.807-4.518h-4.57v1.309  c0.454,0.104,0.995,0.191,1.518,0.227v6c-0.522,0.035-1.063,0.122-1.518,0.227v1.308h4.919v-1.325  c-0.332-0.087-0.803-0.174-1.238-0.209v-3.122c0-0.698-0.035-1.151-0.054-1.64h0.019c0.262,0.559,0.609,1.169,0.924,1.656  l2.896,4.64h3.052V69.28C38.5,69.245,38.938,69.158,39.25,69.071"/>
+<path d="M47.393,72.227c0,1.833-1.15,2.757-2.791,2.757c-0.383,0-0.801-0.018-0.994-0.053v-5.354  c0.314-0.036,0.733-0.053,1.064-0.053C46.486,69.524,47.393,70.449,47.393,72.227 M49.8,72.123c0-3.174-1.953-4.43-4.901-4.43  c-1.134,0-2.738,0.052-3.541,0.052h-1.517v1.309c0.453,0.104,0.994,0.191,1.517,0.227v6c-0.522,0.035-1.063,0.122-1.517,0.227v1.308  h1.517c0.839,0,1.814,0.053,3.035,0.053C47.444,76.867,49.8,75.419,49.8,72.123"/>
+<path d="M57.922,76.814v-2.598h-1.71c-0.087,0.349-0.139,0.731-0.19,1.081h-2.023v-2.39h1.344  c0.017,0.296,0.068,0.541,0.155,0.75h1.466v-2.912h-1.466c-0.068,0.174-0.122,0.435-0.155,0.749h-1.344v-2.268h2.005  c0.035,0.332,0.105,0.682,0.192,1.047h1.675v-2.529l-7.641-0.001v1.309c0.454,0.105,0.996,0.192,1.518,0.228v6  c-0.521,0.035-1.063,0.122-1.518,0.227v1.308H57.922z"/>
+<path d="M64.983,70.483c0,0.75-0.575,1.273-1.518,1.273c-0.313,0-0.628,0-0.837-0.035v-2.354  c0.209-0.018,0.523-0.035,0.854-0.035C64.442,69.332,64.983,69.751,64.983,70.483 M68.054,76.814v-1.308  c-0.332-0.104-0.681-0.175-1.047-0.209l-1.099-1.709c-0.157-0.262-0.349-0.541-0.558-0.77c1.168-0.296,2.092-1.149,2.092-2.511  c0-1.762-1.464-2.615-3.521-2.615c-1.362,0-2.861,0.052-3.595,0.051l-1.464,0.001v1.308c0.452,0.105,0.993,0.192,1.518,0.228v6  c-0.524,0.035-1.065,0.122-1.518,0.227v1.308h4.727v-1.308c-0.296-0.087-0.664-0.158-0.96-0.191v-2.042h0.419l2.075,3.541H68.054z"/>
+<path d="M75.899,73.901c0-2.965-4.605-2.18-4.605-3.731c0-0.61,0.506-0.995,1.5-0.995c0.262,0,0.61,0.017,0.89,0.053  c0.017,0.332,0.07,0.732,0.175,1.169h1.535v-2.599c-0.838-0.141-1.814-0.228-2.512-0.228c-2.581,0-3.979,1.222-3.979,2.896  c0,3.016,4.588,2.162,4.588,3.767c0,0.819-0.749,1.115-1.569,1.115c-0.332,0-0.732-0.033-1.064-0.104  c-0.051-0.42-0.104-0.785-0.174-1.168h-1.535v2.668c0.82,0.174,1.867,0.278,2.599,0.278C74.207,77.023,75.899,75.838,75.899,73.901"/>
+</g>
+</svg>
+    <h1>Stimmungsbild der Honorarkräfte zum Thema Sicherheit und Verunsicherung.</h1>
+    <div class="akzent"></div>
+  </header>
+
+  <form id="umfrage" novalidate>
+    <div class="card">
+      <h2 id="skala-frage">Wie sicher fühlst du dich bei Irgendwie Anders?</h2>
+      <div class="skala" role="radiogroup" aria-labelledby="skala-frage">
+        <input type="radio" name="sicher" id="s1" value="1"><label for="s1">1</label>
+        <input type="radio" name="sicher" id="s2" value="2"><label for="s2">2</label>
+        <input type="radio" name="sicher" id="s3" value="3"><label for="s3">3</label>
+        <input type="radio" name="sicher" id="s4" value="4"><label for="s4">4</label>
+        <input type="radio" name="sicher" id="s5" value="5"><label for="s5">5</label>
+      </div>
+      <div class="pole"><span>gar nicht sicher</span><span>sehr sicher</span></div>
+    </div>
+
+    <div class="card">
+      <label class="q-label" for="f1"><span class="q-num">1.</span>Welches konkrete Verhalten bzw. welche Umstände verunsichern dich?</label>
+      <textarea id="f1" maxlength="2000"></textarea>
+    </div>
+    <div class="card">
+      <label class="q-label" for="f2"><span class="q-num">2.</span>Was bräuchtest du, um dich sicher zu fühlen? (möglichst konkret)</label>
+      <textarea id="f2" maxlength="2000"></textarea>
+    </div>
+    <div class="card">
+      <label class="q-label" for="f3"><span class="q-num">3.</span>Wenn dein weises Ich aus einer höheren Warte auf Honorarkräfte und Geschäftsführung gemeinsam schaut: Was würde helfen?</label>
+      <textarea id="f3" maxlength="2000"></textarea>
+    </div>
+
+    <button type="submit" id="senden" disabled>Absenden</button>
+    <p class="fehler" id="sende-fehler" role="alert"></p>
+  </form>
+
+  <section id="schloss" class="hidden">
+    <p class="danke" id="danke">Danke! Deine Antwort ist angekommen.</p>
+    <div class="card">
+      <h2>Auswertung ansehen</h2>
+      <form id="pw-form" class="pw-row">
+        <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" aria-label="Passwort">
+        <button type="submit" id="pw-btn">Öffnen</button>
+      </form>
+      <p class="fehler" id="pw-fehler" role="alert"></p>
+    </div>
+  </section>
+
+  <section id="auswertung" class="hidden" aria-live="polite">
+    <div class="card">
+      <h2>Wie sicher fühlst du dich bei Irgendwie Anders?</h2>
+      <div class="kpis">
+        <div class="kpi"><b id="anzahl">–</b><span>Antworten</span></div>
+        <div class="kpi"><b id="mittel">–</b><span>Mittelwert (1–5)</span></div>
+      </div>
+      <div id="zu-wenig" class="leer hidden"></div>
+      <div id="verteilung">
+        <div class="bars" id="bars"></div>
+        <p class="legende hidden" id="legende"><i></i>enthält deine Antwort</p>
+      </div>
+    </div>
+    <div id="freitexte">
+      <div class="card">
+        <h3 class="q-label"><span class="q-num">1.</span>Welches konkrete Verhalten bzw. welche Umstände verunsichern dich?</h3>
+        <ul class="antworten" id="a1"></ul>
+      </div>
+      <div class="card">
+        <h3 class="q-label"><span class="q-num">2.</span>Was bräuchtest du, um dich sicher zu fühlen? (möglichst konkret)</h3>
+        <ul class="antworten" id="a2"></ul>
+      </div>
+      <div class="card">
+        <h3 class="q-label"><span class="q-num">3.</span>Wenn dein weises Ich aus einer höheren Warte auf Honorarkräfte und Geschäftsführung gemeinsam schaut: Was würde helfen?</h3>
+        <ul class="antworten" id="a3"></ul>
+      </div>
+    </div>
+    <p class="center"><button class="link" type="button" id="neu-laden">Aktualisieren</button></p>
+  </section>
+
+  <p class="center" id="nur-auswertung-wrap"><button class="link" type="button" id="nur-auswertung">Nur zur Auswertung</button></p>
+</div>
+<footer><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
+
+<script>
+  // Web-App-URL des Google Apps Script (nach dem Bereitstellen eintragen)
+  const API = "https://script.google.com/macros/s/AKfycbz3bG9VnhYp4cRg0CY5PVTovqrG2K4_AFlNgW79J-XIok8xFBMnVkccpEKT7hQw8rFSSw/exec";
+
+  const $ = id => document.getElementById(id);
+  const form = $("umfrage"), senden = $("senden");
+  let eigenerWert = null, passwort = "";
+
+  function zeige(id, an) { $(id).classList.toggle("hidden", !an); }
+
+  async function rufe(daten) {
+    // text/plain vermeidet die CORS-Vorabfrage; Apps Script liest den Text als JSON
+    const r = await fetch(API, { method: "POST", body: JSON.stringify(daten) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }
+
+  form.addEventListener("change", e => { if (e.target.name === "sicher") senden.disabled = false; });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const gewaehlt = form.querySelector("input[name=sicher]:checked");
+    if (!gewaehlt) return;
+    senden.disabled = true; senden.textContent = "Wird gesendet …"; $("sende-fehler").textContent = "";
+    try {
+      const res = await rufe({ aktion: "antwort", wert: Number(gewaehlt.value),
+        f1: $("f1").value, f2: $("f2").value, f3: $("f3").value });
+      if (!res.ok) throw new Error(res.fehler || "unbekannt");
+      eigenerWert = Number(gewaehlt.value);
+      try { localStorage.setItem("hot_umfrage_2026_gesendet", "1"); } catch (_) {}
+      zeige("umfrage", false); zeige("nur-auswertung-wrap", false); zeige("schloss", true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      $("pw").focus({ preventScroll: true });
+    } catch (err) {
+      // Eingaben bleiben im Formular stehen
+      $("sende-fehler").textContent = "Senden hat nicht geklappt. Deine Eingaben sind noch da – bitte noch einmal versuchen.";
+      senden.disabled = false; senden.textContent = "Absenden";
+    }
+  });
+
+  $("nur-auswertung").addEventListener("click", () => {
+    zeige("umfrage", false); zeige("nur-auswertung-wrap", false);
+    zeige("danke", false); zeige("schloss", true); $("pw").focus();
+  });
+
+  $("pw-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    passwort = $("pw").value;
+    await ladeAuswertung();
+  });
+  $("neu-laden").addEventListener("click", ladeAuswertung);
+
+  async function ladeAuswertung() {
+    $("pw-btn").disabled = true; $("pw-fehler").textContent = "";
+    try {
+      const res = await rufe({ aktion: "auswertung", passwort });
+      if (!res.ok) {
+        $("pw-fehler").textContent = res.fehler === "passwort" ? "Das Passwort stimmt nicht." : "Die Auswertung konnte nicht geladen werden.";
+        return;
+      }
+      zeichne(res);
+      zeige("schloss", false); zeige("auswertung", true);
+    } catch (err) {
+      $("pw-fehler").textContent = "Die Auswertung konnte nicht geladen werden. Bitte später noch einmal versuchen.";
+    } finally {
+      $("pw-btn").disabled = false;
+    }
+  }
+
+  function zeichne(res) {
+    $("anzahl").textContent = res.n;
+    if (res.zuWenig) {
+      $("mittel").textContent = "–";
+      $("zu-wenig").textContent = `Die Auswertung erscheint ab ${res.minN} Antworten, damit niemand erkennbar ist. Bisher: ${res.n}.`;
+      zeige("zu-wenig", true); zeige("verteilung", false); zeige("freitexte", false);
+      return;
+    }
+    zeige("zu-wenig", false); zeige("verteilung", true); zeige("freitexte", true);
+    $("mittel").textContent = res.mittel.toFixed(1).replace(".", ",");
+    const v = res.verteilung, max = Math.max(1, ...Object.values(v));
+    const bars = $("bars"); bars.innerHTML = "";
+    for (let k = 1; k <= 5; k++) {
+      const row = document.createElement("div");
+      row.className = "bar" + (k === eigenerWert ? " du" : "");
+      row.innerHTML = `<span class="n">${k}</span><div class="track"><div class="fill" style="width:0"></div></div><span class="c">${v[k] || 0}</span>`;
+      bars.appendChild(row);
+      const fill = row.querySelector(".fill"); void fill.offsetWidth; fill.style.width = ((v[k] || 0) / max * 100) + "%";
+    }
+    zeige("legende", eigenerWert !== null);
+    ["f1", "f2", "f3"].forEach((f, i) => {
+      const ul = $("a" + (i + 1)); ul.innerHTML = "";
+      const liste = res[f] || [];
+      if (!liste.length) { const li = document.createElement("li"); li.className = "leer"; li.textContent = "Noch keine Antworten."; ul.appendChild(li); }
+      liste.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    });
+  }
+
+  // Wer schon abgesendet hat, landet direkt bei der Auswertung
+  try {
+    if (localStorage.getItem("hot_umfrage_2026_gesendet") === "1") {
+      zeige("umfrage", false); zeige("nur-auswertung-wrap", false); zeige("schloss", true);
+      $("danke").textContent = "Du hast schon teilgenommen. Danke!";
+    }
+  } catch (_) {}
+</script>
+</body>
+</html>
