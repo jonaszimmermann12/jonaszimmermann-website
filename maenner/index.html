@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Männer in Trennung · Jonas Zimmermann, Gestalt-Coach</title>
+  <meta name="description" content="Wieder standfest, auch wenn es stürmt. Für Männer in Trennung: wie du nach Jahren der Anpassung und ständigen Schwere zu deiner natürlichen Kraft und Lebendigkeit zurückfindest.">
+  <link rel="canonical" href="https://jonaszimmermann.com/maenner/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jonas Zimmermann">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Wieder standfest, auch wenn es stürmt.">
+  <meta property="og:description" content="Für Männer in Trennung: zurück zu deiner natürlichen Kraft und Lebendigkeit.">
+  <meta property="og:url" content="https://jonaszimmermann.com/maenner/">
+  <meta property="og:image" content="https://jonaszimmermann.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#092B4E">
+  <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/HankenGrotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/OpenSans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>    :root{
+      --ink:#092B4E; --rose:#E4B7C6; --petrol:#11676A; --petrol-high:#3A8E91; --petrol-deep:#073336;
+      --font-display:"Hanken Grotesk","Helvetica Neue",system-ui,sans-serif;
+      --font-body:"Open Sans",system-ui,sans-serif;
+      --gutter:clamp(20px,4vw,56px);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--ink)}
+    body{margin:0;background:var(--ink);color:var(--rose);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;transition:color 120ms ease}
+    a:hover{color:var(--petrol-high)}
+    ::selection{background:var(--rose);color:var(--ink)}
+    img{display:block;max-width:100%}
+    h1,h2,h3,p,figure{margin:0}
+    .d{font-family:var(--font-display);letter-spacing:-0.02em}
+    .l{font-weight:300}
+    .wrap{max-width:1200px;margin:0 auto}
+    .kicker{font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase}
+    .only-m{display:none}
+
+    /* Knöpfe (wie Design-System Button) */
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:0.6em;font-family:var(--font-body);font-weight:600;text-transform:uppercase;letter-spacing:0.18em;line-height:1.2;text-decoration:none;border:1px solid var(--rose);white-space:nowrap;transition:background 120ms ease,color 120ms ease,border-color 120ms ease}
+    .btn-sm{font-size:0.72rem;padding:0.7em 1.1em}
+    .btn-lg{font-size:clamp(1rem,1.4vw,1.2rem);padding:1em 1.6em}
+    .btn-rose{background:var(--rose);color:var(--petrol-deep)}
+    .btn-rose:hover{background:transparent;color:var(--rose)}
+    .btn-ink{background:var(--ink);color:var(--rose);border-color:var(--ink);font-family:var(--font-display);font-weight:800;letter-spacing:0.04em}
+    .btn-ink:hover{background:var(--petrol-deep);border-color:var(--petrol-deep);color:var(--rose)}
+    .arrow{font-family:var(--font-body)}
+
+    /* Navigation */
+    .nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--gutter);background:var(--ink);border-bottom:1px solid rgba(228,183,198,0.16)}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--rose)}
+    .brand-ring{flex:none;width:40px;height:40px;display:block}
+    .brand-word{display:flex;flex-direction:column;gap:4px}
+    .brand b{font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-0.015em;line-height:1}
+    .brand-word > span{font-size:11px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--petrol-high)}
+    .nav-links{display:flex;align-items:center;gap:clamp(16px,3vw,40px)}
+    .nav-links a.txt{font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none}
+
+    /* Hero */
+    .hero-pad{padding:clamp(32px,5vw,72px) var(--gutter) 0}
+    .poster{position:relative;width:100%;max-width:1000px;aspect-ratio:2/3;margin:0 auto;overflow:hidden;background:var(--ink)}
+    .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;filter:saturate(0.7) contrast(1.02)}
+    .poster svg{position:absolute;inset:0;width:100%;height:100%}
+    .poster-lines{position:absolute;top:17%;left:3%;right:3%;display:flex;justify-content:space-between;gap:24px;font-size:clamp(11px,1.15vw,16px);font-weight:600;letter-spacing:0.14em;text-transform:uppercase;line-height:1.5}
+    .poster-lines div{max-width:240px}
+    .poster-lines div+div{text-align:right}
+    .hero-text{padding:clamp(72px,9vw,128px) var(--gutter) clamp(80px,10vw,144px);display:flex;flex-direction:column;gap:48px}
+    .hero-text h1{font-size:clamp(36px,4.4vw,68px);line-height:1.04;font-weight:800;max-width:22ch;text-wrap:balance}
+    .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+    .hero-cta .kicker{color:var(--petrol-high)}
+
+    /* Sell the Vacation */
+    .vac{background:var(--petrol)}
+    .vac-top{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"bio photo" "q photo";grid-template-rows:auto 1fr;background:var(--rose);color:var(--ink)}
+    .vac-photo{grid-area:photo;position:relative;min-height:clamp(520px,62vw,880px)}
+    .vac-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+    .vac-bio{grid-area:bio;padding:clamp(64px,8vw,128px) clamp(20px,5vw,88px) 0}
+    .vac-bio>div{display:flex;flex-direction:column;gap:10px;padding-bottom:24px;border-bottom:1.5px solid var(--ink);max-width:480px}
+    .vac-bio .name{font-family:var(--font-display);font-size:22px;font-weight:800;letter-spacing:-0.015em;line-height:1.2}
+    .vac-bio p{font-size:16px;line-height:1.6}
+    .vac-bio .ask{font-size:22px;font-weight:700}
+    .vac-q{grid-area:q;align-self:end;padding:72px clamp(20px,5vw,88px) clamp(64px,8vw,128px)}
+    .vac-q h2{font-size:clamp(34px,3.8vw,60px);line-height:1.02;font-weight:800;max-width:18ch;text-wrap:pretty}
+    .vac-list{padding:clamp(96px,10vw,160px) var(--gutter);display:flex;flex-direction:column;gap:clamp(72px,8vw,128px)}
+    .maybe{display:flex;flex-direction:column;gap:6px}
+    .maybe .kicker{font-size:12.5px;letter-spacing:0.22em;opacity:0.85;margin-bottom:24px}
+    .maybe .big{font-family:var(--font-display);font-size:clamp(44px,6.4vw,104px);line-height:0.98;letter-spacing:-0.025em;font-weight:800}
+    .maybe .big.l{font-weight:300}
+    .find{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--petrol-high)}
+    .find p{font-size:clamp(32px,3.6vw,56px);line-height:1.02;font-weight:800}
+
+    /* Veränderung */
+    .chg{background:var(--petrol-deep);padding:clamp(96px,10vw,160px) var(--gutter)}
+    .chg>.wrap{display:flex;flex-direction:column;gap:clamp(56px,6vw,96px)}
+    .chg-head{display:flex;flex-direction:column;gap:clamp(40px,4vw,64px)}
+    .h-xl{font-size:clamp(44px,6vw,96px);line-height:0.95;letter-spacing:-0.025em;font-weight:800}
+    .chg-head h2{max-width:14ch;text-wrap:balance}
+    .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px 80px;align-items:start;padding-top:32px;border-top:1px solid var(--petrol-high)}
+    .two .lead{font-size:clamp(24px,2.2vw,32px);line-height:1.25;letter-spacing:-0.015em;font-weight:800}
+    .two .body{font-size:18px;line-height:1.6}
+    .kf-desk{display:flex;flex-direction:column;gap:16px}
+    .kf-desk img{width:100%;height:auto}
+    .kf-desk figcaption{color:var(--petrol-high)}
+    .cards{display:grid;grid-template-columns:1fr 1fr}
+    .card{display:flex;flex-direction:column;gap:24px;padding:clamp(32px,3.5vw,56px)}
+    .card h3{font-size:clamp(30px,2.8vw,44px);line-height:1;font-weight:800}
+    .card p{font-size:17px;line-height:1.6}
+    .card .lab{font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase}
+    .card-new{background:var(--rose);color:var(--ink)}
+    .card-new .lab{align-self:flex-end;color:var(--petrol-deep)}
+    .card-old{background:var(--ink);color:var(--rose)}
+    .card-old h3{font-weight:300}
+    .card-old .lab{color:var(--petrol-high)}
+    .closing{padding-top:clamp(48px,5vw,80px);border-top:1px solid var(--petrol-high)}
+    .closing p{font-size:clamp(30px,3.4vw,54px);line-height:1.08;font-weight:800;max-width:22ch;text-wrap:balance}
+
+    /* Kraftfeld Handy */
+    .kf-m{margin:0 calc(-1 * var(--gutter));flex-direction:column}
+    .kf-m .half{position:relative;isolation:isolate;overflow:hidden}
+    .kf-m .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1}
+    .kf-m .top{background:var(--rose);color:var(--ink)}
+    .kf-m .top .bg{opacity:0.22}
+    .kf-m .title{padding:28px 20px 20px;font-family:var(--font-display);font-size:clamp(28px,7.6vw,48px);line-height:1;letter-spacing:-0.02em;font-weight:800}
+    .kf-m .stack{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+    .kf-m .top .stack{padding:8px 20px 56px}
+    .kf-m .force{font-family:var(--font-display);font-size:22px;font-weight:300;letter-spacing:-0.01em}
+    .kf-m .ar{font-size:20px;line-height:1}
+    .kf-m .side{font-family:var(--font-display);font-size:clamp(24px,6.4vw,36px);font-weight:800;letter-spacing:-0.015em;line-height:1.05}
+    .kf-m .tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:6px}
+    .kf-m .tags span{padding:6px 12px;border:1.5px solid currentColor;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase}
+    .kf-m .du{position:relative;z-index:2;height:0}
+    .kf-m .du div{position:absolute;left:50%;top:-44px;width:88px;height:88px;margin-left:-44px;border-radius:50%;background:linear-gradient(135deg,var(--ink) 0 47%,var(--petrol-deep) 47% 53%,var(--rose) 53% 100%);box-shadow:0 0 0 6px var(--petrol-deep)}
+    .kf-m .bottom{background:var(--ink);color:var(--rose)}
+    .kf-m .bottom .bg{opacity:0.16}
+    .kf-m .bottom .stack{padding:60px 20px 28px}
+    .kf-m .dulab{font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase}
+    .kf-m .list{display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.4}
+
+    /* Ablauf */
+    .steps-sec{background:var(--rose);color:var(--ink);padding:clamp(96px,10vw,160px) var(--gutter)}
+    .steps-sec>.wrap{display:flex;flex-direction:column;gap:clamp(48px,5vw,80px)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;padding:0;margin:0;list-style:none}
+    .step{display:flex;flex-direction:column;gap:16px;padding:24px 16px 32px 0;border-top:1.5px solid var(--ink)}
+    .step .num{font-size:12px;font-weight:700;letter-spacing:0.2em;color:var(--petrol-deep);font-feature-settings:'tnum' 1}
+    .step>div{display:flex;flex-direction:column;gap:16px}
+    .step h3{font-size:clamp(24px,2.1vw,30px);line-height:1.1;letter-spacing:-0.015em;font-weight:800}
+    .step p{font-size:17px;line-height:1.55}
+
+    /* Lass uns reden */
+    .talk{background:var(--ink);padding:clamp(96px,10vw,160px) var(--gutter)}
+    .talk>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,96px);align-items:center}
+    .talk h2{display:flex;flex-direction:column;font-size:clamp(72px,10vw,164px);line-height:0.88;letter-spacing:-0.03em;font-weight:800}
+    .talk h2 .l{color:var(--petrol-high)}
+    .box{display:flex;flex-direction:column;background:var(--rose);color:var(--ink)}
+    .facts{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid var(--ink)}
+    .fact{display:flex;align-items:baseline;gap:12px;padding:28px clamp(24px,3vw,40px)}
+    .fact+.fact{border-left:1.5px solid var(--ink)}
+    .fact b{font-family:var(--font-display);font-size:clamp(44px,4.4vw,64px);font-weight:800;letter-spacing:-0.025em;line-height:1;font-feature-settings:'tnum' 1}
+    .fact span{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--petrol-deep)}
+    .box p{padding:clamp(28px,3vw,40px) clamp(28px,3vw,40px) 24px;font-family:var(--font-display);font-size:clamp(22px,1.9vw,28px);line-height:1.3;letter-spacing:-0.01em;font-weight:400;text-wrap:pretty}
+    .box p strong{font-weight:800}
+    .box .go{padding:0 clamp(28px,3vw,40px) clamp(28px,3vw,40px)}
+    .box .go .btn{display:flex;width:100%}
+
+    /* Passung */
+    .fit{background:var(--rose);color:var(--ink);padding:clamp(96px,10vw,144px) var(--gutter)}
+    .fit h3{font-size:clamp(26px,2.4vw,36px);font-weight:800;letter-spacing:-0.015em;margin-bottom:20px}
+    .fit ul{list-style:none;margin:0;padding:0}
+    .fit li{padding:18px 0;border-top:1px solid rgba(9,43,78,0.25);font-size:17px;line-height:1.55}
+    .fit li:last-child{border-bottom:1px solid rgba(9,43,78,0.25)}
+
+    /* Stimmen (Testimonials) */
+    .voices{background:var(--ink);padding:clamp(64px,6vw,96px) var(--gutter) 0}
+    .voices>.wrap{display:flex;flex-direction:column;gap:28px}
+    .voices h2{font-size:clamp(26px,2.4vw,36px);line-height:1.1;letter-spacing:-0.015em;font-weight:800}
+    .voices h2 .l{color:var(--petrol-high)}
+    .voices-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:stretch}
+    .voice{display:flex;flex-direction:column;justify-content:space-between;gap:24px;border:1px solid var(--rose);padding:24px 26px}
+    .voice blockquote{margin:0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+    .voice blockquote p{margin:0}
+    .voice blockquote p+p{margin-top:0.7em}
+    .voice figcaption{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(228,183,198,0.3);padding-top:16px}
+    .voice figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+    .voice figcaption b{display:block;font-family:var(--font-display);font-size:16px;font-weight:800;letter-spacing:-0.01em;line-height:1.1}
+    .voice figcaption small{display:block;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--petrol-high)}
+    .voices + .talk{padding-top:clamp(64px,6vw,96px)}
+
+    /* Footer */
+    .foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:32px var(--gutter);background:var(--petrol-deep);color:var(--petrol-high);font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase}
+    .foot nav{display:flex;flex-wrap:wrap;gap:24px}
+    .foot a{text-decoration:none}
+    .foot a:hover{color:var(--rose)}
+
+    /* Handy (nach „Website v6 Mobile“) */
+    @media (max-width:720px){
+      :root{--gutter:20px}
+      .only-d{display:none!important}
+      .only-m{display:flex}
+      .nav{padding:14px 20px;gap:16px}
+      .brand b{font-size:18px}
+      .brand-word > span{font-size:10px}
+      .brand{gap:10px}
+      .brand-ring{width:34px;height:34px}
+      .nav .btn-sm{padding:0.95em 1.1em}
+      .hero-pad{padding:0}
+      .poster-lines{gap:16px;font-size:clamp(8px,1.9vw,13px);letter-spacing:0.12em;line-height:1.4}
+      .poster-lines div:first-child{max-width:48%}
+      .poster-lines div+div{max-width:30%}
+      .hero-text{padding:56px 20px 80px;gap:36px}
+      .hero-text h1{font-size:clamp(32px,8.6vw,68px);line-height:1.06;text-wrap:pretty}
+      .hero-cta{flex-direction:column;align-items:stretch;gap:16px}
+      .hero-cta .kicker{font-size:11px;text-align:center}
+      .vac-top{grid-template-columns:1fr;grid-template-areas:"photo" "bio" "q";grid-template-rows:auto}
+      .vac-photo{min-height:0;aspect-ratio:4/5}
+      .vac-bio{padding:48px 20px 0}
+      .vac-bio>div{gap:12px;padding-bottom:40px;max-width:none}
+      .vac-q{padding:40px 20px 72px}
+      .vac-q h2{font-size:clamp(30px,7.6vw,72px);line-height:1.06;max-width:24ch}
+      .vac-list{padding:72px 20px 80px;gap:56px}
+      .maybe{gap:4px}
+      .maybe .kicker{font-size:12px;margin-bottom:20px}
+      .maybe .big{font-size:clamp(38px,10.4vw,104px);line-height:1}
+      .maybe .big.l{margin-top:8px}
+      .find{flex-direction:column;align-items:stretch;gap:28px;padding-top:40px}
+      .find p{font-size:clamp(30px,8vw,56px);line-height:1.04}
+      .chg{padding:72px 20px 80px}
+      .chg>.wrap{gap:56px}
+      .chg-head{gap:32px}
+      .chg-head h2{font-size:clamp(38px,10vw,96px);line-height:0.98}
+      .two{gap:24px;padding-top:28px}
+      .two .lead{font-size:clamp(22px,5.6vw,32px)}
+      .two .body{font-size:17px}
+      .cards{grid-template-columns:1fr;margin:0 -20px}
+      .card{gap:20px;padding:40px 20px}
+      .card h3{font-size:clamp(28px,7.2vw,44px);line-height:1.02;min-height:2.04em}
+      .card-new{align-items:flex-end;text-align:right}
+      .card-old .lab{color:var(--rose)}
+      .closing{padding-top:40px}
+      .closing p{font-size:clamp(28px,7.4vw,54px);line-height:1.1;text-wrap:pretty}
+      .steps-sec{padding:72px 20px 80px}
+      .steps-sec>.wrap{gap:40px}
+      .steps-sec h2{font-size:clamp(40px,11vw,96px);line-height:0.98}
+      .steps{grid-template-columns:1fr}
+      .step{display:grid;grid-template-columns:40px 1fr;gap:10px 12px;padding:22px 0 26px}
+      .step:last-child{border-bottom:1.5px solid var(--ink)}
+      .step .num{padding-top:8px}
+      .step>div{gap:10px}
+      .step h3{font-size:clamp(22px,5.8vw,30px);line-height:1.12}
+      .step p{font-size:16px}
+      .voices{padding:56px 20px 0}
+      .voices h2{font-size:26px}
+      .voices-grid{grid-template-columns:1fr;gap:12px}
+      .voice{padding:20px;gap:20px}
+      .voice blockquote{font-size:15px}
+      .talk{padding:72px 20px 80px}
+      .voices + .talk{padding-top:56px}
+      .talk>.wrap{grid-template-columns:1fr;gap:40px}
+      .talk h2{font-size:clamp(64px,18vw,164px);line-height:0.9}
+      .fact{flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px}
+      .fact b{font-size:clamp(40px,11vw,64px)}
+      .fact span{font-size:11px}
+      .box p{padding:24px 20px 24px;font-size:clamp(20px,5.4vw,28px)}
+      .box .go{padding:0 20px 24px}
+      .fit{padding:64px 20px 72px}
+      .fit>.wrap{max-width:720px}
+      .fit h3{font-size:clamp(26px,7vw,36px)}
+      .fit li{padding:16px 0;font-size:16px}
+      .foot{flex-direction:column-reverse;gap:16px;padding:28px 20px 36px;font-size:11px}
+      .foot nav a{padding:6px 0}
+    }
+
+    /* /maenner: Landingpage Männer in Trennung */
+    .lp-hero{padding:clamp(72px,10vw,160px) var(--gutter) clamp(72px,9vw,128px)}
+    .lp-hero .wrap{display:flex;flex-direction:column;gap:32px}
+    .lp-hero h1{font-size:clamp(44px,7vw,112px);line-height:0.98;letter-spacing:-0.03em;font-weight:800;max-width:14ch;text-wrap:balance}
+    .lp-hero h1 .l{color:var(--petrol-high)}
+    .lp-hero .sub{font-size:clamp(19px,1.8vw,26px);line-height:1.4;max-width:40ch;text-wrap:pretty}
+    .lp-hero .kicker{color:var(--petrol-high)}
+    .obj{background:var(--rose);color:var(--ink);padding:clamp(80px,9vw,144px) var(--gutter)}
+    .obj .wrap{display:grid;grid-template-columns:1fr;max-width:760px;gap:clamp(32px,4vw,64px)}
+    .obj article{display:flex;flex-direction:column;gap:16px;border-top:1.5px solid var(--ink);padding-top:24px}
+    .obj h2{font-size:clamp(22px,2vw,28px);line-height:1.15;font-weight:800}
+    .obj p{font-size:16px;line-height:1.6}
+    .obj .note{font-style:italic;color:var(--petrol-deep)}
+    .photo-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--petrol-deep);color:var(--rose);font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase}
+    /* Info-Block ohne Frage (.vac-q): Text größer, mittig, Foto niedriger */
+    .vac-solo .vac-top{grid-template-areas:"bio photo";grid-template-rows:auto}
+    .vac-solo .vac-bio{align-self:center;padding:clamp(64px,7vw,112px) clamp(20px,5vw,88px)}
+    .vac-solo .vac-bio>div{gap:20px;padding-bottom:32px;max-width:560px}
+    .vac-solo .vac-bio .name{font-size:clamp(28px,2.6vw,40px);line-height:1.1}
+    .vac-solo .vac-bio p{font-size:clamp(18px,1.45vw,22px);line-height:1.55}
+    .vac-solo .vac-photo{min-height:clamp(460px,42vw,680px)}
+    /* Textgrößen wie klub-der-1000-traenen.de/info-event ([UC] 26.11.2026) */
+    .lp-hero h1{font-size:clamp(2rem,8.4vw,4.4rem);line-height:1}
+    .lp-hero .sub{font-size:clamp(1.15rem,4.6vw,1.45rem);line-height:1.35}
+    .obj h2{font-size:clamp(1.15rem,4.4vw,1.45rem);line-height:1.15}
+    .obj p{font-size:1.05rem;line-height:1.6}
+    .vac-solo .vac-bio .name{font-size:clamp(1.9rem,6vw,3rem);line-height:1.05}
+    .vac-solo .vac-bio p{font-size:1.1rem;line-height:1.6}
+    .fit li{font-size:1.1rem;line-height:1.6}
+    .lp-cta{background:var(--ink);padding:clamp(96px,10vw,160px) var(--gutter);text-align:center}
+    .lp-cta .wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+    .btn-wrap{white-space:normal;text-align:center;max-width:100%}
+    .lp-cta .meta{font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--petrol-high)}
+    /* Hero Version C (Canvas „Hero Männer Baum“, [UC] 26.11.2026): ohne Linse; Maße 1:1 vom Canvas, skaliert mit der Breite */
+    .lp-hero.hero-c{position:relative;overflow:hidden;padding:0;aspect-ratio:1440/1000}
+    .hero-c .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+    .hero-c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(to bottom,rgba(9,43,78,0) 0%,rgba(9,43,78,0.6) 45%,var(--ink) 100%);pointer-events:none}
+    .hero-c .wrap{position:absolute;inset:0;z-index:1;max-width:none;margin:0;padding:0;display:block}
+    .hero-c .kicker{position:absolute;top:5.6%;left:5.56vw;color:var(--ink);font-size:max(11px,0.83vw)}
+    .hero-c h1{position:absolute;top:65%;left:5.56vw;margin:0;font-size:max(2.5rem,5.83vw);line-height:1;letter-spacing:-0.03em;font-weight:800;color:#F6F1EE;max-width:none;white-space:nowrap;text-wrap:initial}
+    .hero-c h1 .l{display:block;color:#F6F1EE;font-weight:300;margin-left:15.28vw}
+    .hero-c .sub{position:absolute;left:5.56vw;bottom:6.4%;width:44.4vw;margin:0;font-size:max(1.05rem,1.53vw);line-height:1.35;color:var(--rose);max-width:none}
+    @media (max-width:720px){
+      .lp-hero.hero-c{aspect-ratio:390/844}
+      .hero-c .hero-bg{object-position:62% 100%}
+      .hero-c::after{height:50%}
+      .hero-c .kicker{top:5.69%;left:5.13vw;font-size:11px}
+      .hero-c h1{top:64%;left:5.13vw;right:4.1vw;font-size:10.26vw;line-height:1.02;white-space:normal}
+      .hero-c h1 .l{margin-left:9.23vw}
+      .hero-c .sub{left:5.13vw;right:5.13vw;width:auto;bottom:4.74%;font-size:4.36vw}
+    }
+    @media (max-width:720px){
+      .obj .wrap{grid-template-columns:1fr}
+      .vac-solo .vac-top{grid-template-areas:"photo" "bio"}
+      .vac-solo .vac-photo{min-height:0}
+      .vac-solo .vac-bio{padding:48px 20px 56px}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="../"><svg class="brand-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="14" stroke-dasharray="206 32.76" transform="rotate(-62 50 50)"/></svg><span class="brand-word"><b>Jonas Zimmermann</b><span>Gestalt-Coach</span></span></a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a class="btn btn-rose btn-sm" href="#kennenlernen">Kennenlernen</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="lp-hero hero-c" id="top">
+    <img class="hero-bg" src="../assets/baum_2000.jpg" srcset="../assets/baum_1100.jpg 1100w, ../assets/baum_2000.jpg 2000w" sizes="100vw" alt="Einzelner Baum auf einem Hügel, vom Wind geformt, in der Abenddämmerung" fetchpriority="high">
+    <div class="wrap">
+      <span class="kicker">Für Männer in Trennung</span>
+      <div class="hero-text">
+        <h1 class="d">Wieder standfest, <span class="l">auch wenn es stürmt.</span></h1>
+        <p class="sub">Für Männer in Trennung: wie du nach Jahren der Anpassung und ständigen Schwere zu deiner natürlichen Kraft und Lebendigkeit zurückfindest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="obj" aria-label="Häufige Fragen">
+    <div class="wrap">
+      <article>
+        <h2 class="d">Soll ich nicht besser warten, bis sich alles beruhigt hat?</h2>
+        <p>Nein, das Eisen musst du schmieden, wenn es heiß ist. Das gibt eine einmalige Möglichkeit, da grundlegend was für dich in deinem Leben zu verändern.</p>
+      </article>
+      <article>
+        <h2 class="d">Das kriege ich doch auch alleine hin, oder?</h2>
+        <p>Ganz klar, erwachsene Selbstständigkeit ist großartig. Und gerade in Beziehungen wird „für sich alleine machen“ schnell Teil des Problems.</p>
+      </article>
+      <article>
+        <h2 class="d">Ist das Psychotherapie?</h2>
+        <p>Nein, das ist keine Psychotherapie. Vielleicht kennst du das schon und vielleicht bringt es dich auch nicht weiter. Mein Angebot liegt irgendwo zwischen psychologischer Beratung und Coaching.</p>
+      </article>
+      <article>
+        <h2 class="d">Was erwartet mich?</h2>
+        <p>Wir arbeiten eher in der Werkstatt statt im Sprechzimmer. Es geht darum, dass du erlebst, wie du deine Kraft aufgibst und was du anders machen kannst, um sie zurückzubekommen. Viel Erleben ohne endloses Gerede.</p>
+        <p class="note">Wie sich das anfühlt, merkst du im kostenlosen Kennenlerngespräch (30&nbsp;Minuten).</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="vac vac-solo">
+    <div class="vac-top">
+      <div class="vac-photo"><img src="../assets/jonas.jpg" alt="Porträt Jonas Zimmermann" loading="lazy"></div>
+      <div class="vac-bio">
+        <div>
+          <span class="name">Mein Name ist Jonas Zimmermann.</span>
+          <p>Ich bin selbst Vater.<br>Seit 2017 Coach und Seminarleiter für Persönlichkeitsentwicklung, z.&nbsp;B. Heldenreise.<br>2018 Ausbildung in Gestalttherapie.<br><br>Ich arbeite mit Humor, Hartnäckigkeit und viel Liebe. Manchmal beiße ich. Ein bisschen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kennenlernen" class="lp-cta">
+    <div class="wrap">
+      <a class="btn btn-rose btn-lg btn-wrap" href="https://calendly.com/jonas-zimmermann/30min" target="_blank" rel="noopener">Ich bin bereit für meine Kraft und Lebendigkeit <span class="arrow" aria-hidden="true">→</span></a>
+      <span class="meta">Kostenloses Kennenlerngespräch · 30 Minuten · online</span>
+    </div>
+  </section>
+
+  <section id="passung" class="fit">
+    <div class="wrap">
+      <h3 class="d">Nicht für dich, wenn …</h3>
+      <ul>
+        <li>du jemanden suchst, der dir bestätigt, dass deine Ex an allem schuld ist,</li>
+        <li>du rechtliche Fragen klären willst: Umgang, Sorgerecht, Unterhalt. Dafür sind Fachanwalt und Jugendamt da,</li>
+        <li>jemand anderes will, dass du kommst, du aber nicht,</li>
+        <li>du „Wasch mich, aber mach mich nicht nass“ willst. Ich bin fair, einfühlsam und manchmal konfrontativ, wenn du etwas hören musst.</li>
+      </ul>
+    </div>
+  </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Jonas Zimmermann</span>
+    <nav aria-label="Rechtliches">
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="#" data-consent-open>Cookie-Einstellungen</a>
+    </nav>
+  </footer>
+
+  <script src="../assets/consent.js"></script>
+</body>
+</html>
