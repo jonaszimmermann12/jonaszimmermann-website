@@ -1,10 +1,11 @@
-/* Einwilligung für Google Analytics (GA4). Ohne Zustimmung wird nichts von Google geladen.
+/* Einwilligung für Google Analytics (GA4) und Meta-Pixel. Ohne Zustimmung wird nichts von Google oder Meta geladen.
    Auswahl liegt in localStorage unter "jz-consent" ("granted" | "denied").
    Links mit data-consent-open öffnen den Banner erneut (Cookie-Einstellungen).
    Beide Knöpfe gleich gewichtet (kein Nudging). Consent Mode v2: Werbe-Signale immer "denied",
    Google Signals und Anzeigen-Personalisierung aus. */
 (function () {
   var GA_ID = 'G-8LDCBMKW6Z';
+  var FB_ID = '2679919102444064';
   var KEY = 'jz-consent';
 
   function read() {
@@ -40,6 +41,37 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(s);
   }
+
+  var fbLoaded = false;
+  var fbGranted = false;
+  function loadMeta() {
+    fbGranted = true;
+    if (fbLoaded) return;
+    fbLoaded = true;
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', FB_ID);
+    window.fbq('track', 'PageView');
+  }
+
+  function removeMeta() {
+    fbGranted = false;
+    var host = location.hostname.replace(/^www\./, '');
+    ['_fbp', '_fbc'].forEach(function (name) {
+      ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+
+  /* Lead-Ereignis beim Klick auf Calendly, nur mit Zustimmung */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="calendly.com"]') : null;
+    if (a && fbGranted && window.fbq) window.fbq('track', 'Lead');
+  });
 
   function removeGACookies() {
     window['ga-disable-' + GA_ID] = true;
@@ -78,18 +110,19 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Cookie-Einstellungen');
     box.innerHTML =
-      '<p>Darf ich mit Google Analytics messen, wie diese Seite genutzt wird? Dafür werden Cookies gesetzt, ' +
-      'dabei können Daten an Google in den USA gehen. Ohne deine Zustimmung passiert das nicht, ' +
+      '<p>Darf ich mit Google Analytics und dem Meta-Pixel (Facebook/Instagram) messen, wie diese Seite genutzt wird ' +
+      'und wie meine Anzeigen wirken? Dafür werden Cookies gesetzt, dabei können Daten an Google und Meta ' +
+      'in den USA gehen. Ohne deine Zustimmung passiert das nicht, ' +
       'und du kannst sie jederzeit unter „Cookie-Einstellungen“ widerrufen. ' +
       'Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
       '<div class="jz-consent__btns">' +
       '<button type="button" class="jz-no">Ablehnen</button>' +
       '<button type="button" class="jz-yes">Zustimmen</button></div>';
     box.querySelector('.jz-yes').addEventListener('click', function () {
-      write('granted'); box.hidden = true; loadGA();
+      write('granted'); box.hidden = true; loadGA(); loadMeta();
     });
     box.querySelector('.jz-no').addEventListener('click', function () {
-      write('denied'); box.hidden = true; removeGACookies();
+      write('denied'); box.hidden = true; removeGACookies(); removeMeta();
     });
     document.body.appendChild(box);
   }
@@ -100,7 +133,7 @@
   });
 
   var v = read();
-  if (v === 'granted') loadGA();
+  if (v === 'granted') { loadGA(); loadMeta(); }
   else if (v !== 'denied') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
     else show();
