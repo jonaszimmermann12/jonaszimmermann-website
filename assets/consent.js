@@ -114,7 +114,7 @@
       'und wie meine Anzeigen wirken? Dafür werden Cookies gesetzt, dabei können Daten an Google und Meta ' +
       'in den USA gehen. Ohne deine Zustimmung passiert das nicht, ' +
       'und du kannst sie jederzeit unter „Cookie-Einstellungen“ widerrufen. ' +
-      'Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
+      'Mehr in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>' +
       '<div class="jz-consent__btns">' +
       '<button type="button" class="jz-no">Ablehnen</button>' +
       '<button type="button" class="jz-yes">Zustimmen</button></div>';
