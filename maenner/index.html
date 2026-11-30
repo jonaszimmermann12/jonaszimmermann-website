@@ -418,6 +418,27 @@
     </nav>
   </footer>
 
+  <script>
+  /* Sichtzähler: GoatCounter-Events, je einmal pro Aufruf, ohne Cookie */
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    function send(name) {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: name, title: name, event: true });
+      } else {
+        setTimeout(function () { send(name); }, 1000);
+      }
+    }
+    [[".obj", "sicht-fragen"], [".vac", "sicht-ueber-jonas"], ["#kennenlernen .btn", "sicht-calendly-button"], ["#passung", "sicht-passung"], [".foot", "sicht-seitenende"]].forEach(function (z) {
+      var el = document.querySelector(z[0]);
+      if (!el) return;
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { io.disconnect(); send(z[1]); }
+      }, { threshold: 0.3 });
+      io.observe(el);
+    });
+  })();
+  </script>
   <script src="../assets/consent.js"></script>
 </body>
 </html>
